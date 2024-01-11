@@ -78,7 +78,7 @@ To run bacLIFE with your own genomes they should follow the format "*Genus_speci
 Rscript src/rename_genomes.R data/ names_equivalence.txt
 ```
 This script changes the name of the input genome files by replacing the strain name into a barcode to avoid bacLIFE crashes \
-I.e Pseudomonas_fluorescens_FDAARGOS-1088.fna --> Pseudomonas_fluorescens_X0001.fna \
+I.e Pseudomonas_fluorescens_FDAARGOS-1088_O.fna --> Pseudomonas_fluorescens_X0001.fna \
 The file "names_equivalence.txt" contains the correspondent name matching and needs to be present in the main directory before running bacLIFE. If you downloadede your genomes as described above, the file `names_equivalence.txt`is already present in the main folder.
 
 > *In the genome format name, the user must avoid adding any special characters, that is not a alphabet letter, number , dash or dot. This applies specially to the strain name which also should be of less than 10 characters long.
