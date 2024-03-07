@@ -63,6 +63,7 @@ Before starting bacLIFE, you should have the following in your directory (`bacLI
 conda activate antismash_bacLIFE
 download-antismash-databases
 conda deactivate antismash_bacLIFE
+
 conda activate bacLIFE_environment
 python src/download_dependencies.py
 ```
