@@ -60,6 +60,9 @@ Before starting bacLIFE, you should have the following in your directory (`bacLI
 ### Activate bacLIFE clustering module conda environment and download dependencies. 
 
 ```
+conda activate antismash_bacLIFE
+download-antismash-databases
+conda deactivate antismash_bacLIFE
 conda activate bacLIFE_environment
 python src/download_dependencies.py
 ```
