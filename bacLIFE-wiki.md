@@ -22,6 +22,7 @@ To begin, it is necessary to activate the conda environment that contains all th
 
 ```
 conda activate bacLIFE_download
+cd download/
 ```
 
 Retrieve a list of accesion IDs you are interested in processing with bacLIFE (e.g All Mycobacterium RefSeq genomes) by extracting the SQL query (image below) from NCBI website search and integrating it in the following command:
