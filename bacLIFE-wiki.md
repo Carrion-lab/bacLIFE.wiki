@@ -71,7 +71,7 @@ python src/download_dependencies.py
 > All required databases for the clustering module are downloaded in advance to enable their usage on servers where the computing nodes lack internet connectivity.
 
 ### Prepare input files
-The input must be FASTA assemblies stored in the `data/` directory, all with name that should follow the format "*Genus_species_strain_O.fna*". *
+The input must be FASTA assemblies stored in the `data/` directory, all with name that should follow the format "*Genus_species_strain_O.fna*". You have some example genomes in correct name format in the `data/` directory. Remember to remove them so they are not incorporated in your analysis *
 If genomes were downloaded as described in the previous section **'Download genomes and reduce redundancy'**, the folder directory `download/genomes_renamed/` already contains the genome files in the correct name format and they only have to be moved to the `data/` folder .
 ```
 mv download/genomes_renamed/* data/
