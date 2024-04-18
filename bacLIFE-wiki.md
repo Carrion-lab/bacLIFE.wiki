@@ -110,7 +110,7 @@ The configuration file 'config.json' allow users to change some important parame
 bacLIFE is written using the Snakemake workflow manager and it can be executed using the following command from the main directory. 
 
 ```
-snakemake -j 24
+snakemake -j 24 --use-conda
 ```
 
 > `-j` specifies the number of maximum CPU cores to use for the whole process. If this flag is ommitted, Snakemake will use all the available CPU cores in the machine
