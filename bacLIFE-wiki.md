@@ -154,7 +154,9 @@ In order to initiate the shiny app, the following snakemake output files need to
 -   `intermediate_files/combined_proteins/combined_proteins.fasta`
 -   `names_equivalence.txt`
 
-Users have the option to either manually relocate these files or utilize the following script from the main directory to automatically transfer all the required files to the 'Shiny_app/input/' directory.
+To be able to see the antismash user interface of each input genome within the bacLIFE Shiny app, the folder `intermediate_files/antismash/` needs to be placed in the `Shiny_app/` folder. 
+
+Users have the option to either manually relocate these files or utilize the following script from the main bacLIFE directory to automatically transfer all the required files to the 'Shiny_app/input/' directory.
 
 ```
 python src/prepare_app_inputs.py
