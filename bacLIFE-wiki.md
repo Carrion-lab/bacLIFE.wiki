@@ -148,7 +148,7 @@ In order to initiate the shiny app, the following snakemake output files need to
 
 
 -   `MEGAMATRIX_renamed.txt`
--   `mapping_file.txt` or `mapping_file_augmented.txt`
+-   `mapping_file.txt` or `mapping_file_augmented.txt` (if `mapping_file_augmented.txt` is used, name should be changed to `mapping_file.txt` in the 'Shiny_app/input/' so it can be readed in the app)
 -   `intermediate_files/BiG-SCAPE/big_scape_binary_table_renamed.txt`
 -   `intermediate_files/BiG-SCAPE/annotation.txt`
 -   `intermediate_files/combined_proteins/combined_proteins.fasta`
