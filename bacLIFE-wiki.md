@@ -2,11 +2,13 @@
 # Installation
 ### Download bacLIFE and install dependencies
 
+Clone the bacLIFE repository using git and navigate to the folder:
+
 ```
  git clone https://github.com/Carrion-lab/bacLIFE.git bacLIFE
  cd bacLIFE/
 ```
-bacLIFE works using conda environments for easier integration of the different tools needed in the framework. Install the conda environments in `EMVS/` to run bacLIFE by running the following commands 
+bacLIFE uses conda environments to integrate the various tools required. To install the necessary environments, run the following commands:
 
 ```
 mamba env create -f ENVS/bacLIFE_download.yml
@@ -14,27 +16,33 @@ mamba env create -f ENVS/bacLIFE_environment.yml
 mamba env create -f ENVS/antismash.yml
 mamba env create -f ENVS/bigscape.yml
 ```
-> Although it is possible to use `conda` instead of `mamba`, we strongly recommend using mamba for package installation due to its faster performance in installing all the required packages.
+> Although it is possible to use `conda` instead of `mamba`, we recommend using mamba for package installation due to its faster performance in installing all the required packages.
 
 # Download genomes and reduce redundancy (optional)
 ### Download the accession names
-To begin, it is necessary to activate the conda environment that contains all the required tools for establishing a connection with the NCBI database and downloading genomes.
+Activate the conda environment to access the tools for connecting with the NCBI database and downloading genomes:
 
 ```
 conda activate bacLIFE_download
 cd download/
 ```
 
-Retrieve a list of accesion IDs you are interested in processing with bacLIFE (e.g All Mycobacterium RefSeq genomes) by extracting the SQL query (image below) from NCBI website search and integrating it in the following command:
+Obtain a list of accession IDs by downloading a table from [NCBI Genome Datasets](https://www.ncbi.nlm.nih.gov/datasets/genome). 
+
+![ncbi_datasets](https://github.com/user-attachments/assets/9c3ca75f-cc0a-4694-882f-22187585ebc5)
+
+To convert the downloaded table to the required format (a single-column file with Assembly Accession), use this command in the `download/` folder:
+
 
 ```
-esearch -db assembly -query '("Mycobacterium"[Organism] OR Mycobacterium[All Fields]) AND ("latest refseq"[filter] AND all[filter] NOT anomalous[filter])' | esummary | xtract -pattern         DocumentSummary -element AssemblyAccession > NCBI_accs.txt
+tail -n +2 ncbi_dataset.tsv | cut -f1 > NCBI_accs.txt
 ```
 
-![screenshot](https://user-images.githubusercontent.com/69348873/231155408-8ccbc10e-ce6f-4e24-bf2a-81c6e8f10aad.png)
-
+> You can merge multiple searches by combining different ncbi_dataset.tsv files.
 
 ### Download and uncompress the FASTA files
+
+The following command will download all the genomes present in the file `NCBI_accs.txt` created in the previous step.
 
 ```
 mkdir genomes/
@@ -44,6 +52,7 @@ gzip -d ./*.gz
 ```
 
 ### Download metadata and remove redundancy at >99% Average Nucleotide Identity (ANI)
+This step downloads metadata for each genome to enable accurate name annotation. Next, the genomes are clustered based on 99% Average Nucleotide Identity (ANI) to eliminate redundancy among nearly identical genomes.
 
 ```
 cd ../
@@ -68,7 +77,7 @@ conda deactivate
 conda activate bacLIFE_environment
 python src/download_dependencies.py
 ```
-> All required databases for the clustering module are downloaded in advance to enable their usage on servers where the computing nodes lack internet connectivity.
+> Databases are downloaded in advance to enable offline use.
 
 ### Prepare input files
 The input must be FASTA assemblies stored in the `data/` directory, all with name that should follow the format "*Genus_species_strain_O.fna*". You have some example genomes in correct name format in the `data/` directory. Remember to remove them so they are not incorporated in your analysis
