@@ -91,15 +91,16 @@ mv download/genomes_renamed/* data/
 ```
  
 
-To run bacLIFE with your own genomes they should follow the format "*Genus_species_strain_O.fna*"* and be stored in the `data/`. Then, you  must use the script *src/rename_genomes.R* to change the input genome strain names into a bacLIFE friendly format in the following way:
+Once you have your genomes in the format "*Genus_species_strain_O.fna*"* and stored in the `data/`, you  must use the script *src/rename_genomes.R* to change the input genome strain names into a bacLIFE friendly format in the following way:
 ```
 Rscript src/rename_genomes.R data/ names_equivalence.txt
 ```
 This script changes the name of the input genome files by replacing the strain name into a barcode to avoid bacLIFE crashes \
-I.e Pseudomonas_fluorescens_FDAARGOS-1088_O.fna --> Pseudomonas_fluorescens_X0001.fna \
-The file "names_equivalence.txt" contains the correspondent name matching and needs to be present in the main directory before running bacLIFE. If you downloadede your genomes as described above, the file `names_equivalence.txt`is already present in the main folder.
+I.e Pseudomonas_fluorescens_FDAARGOS-1088_O.fna --> Pseudomonas_fluorescens_X0001_O.fna \
+The file "names_equivalence.txt" contains the correspondent name matching and needs to be present in the main directory before running bacLIFE.
 
 > *In the genome format name, the user must avoid adding any special characters, that is not a alphabet letter, number , dash or dot. This applies specially to the strain name which also should be of less than 10 characters long.
+
 ### Executing Snakemake
 
 The configuration file 'config.json' allow users to change some important parameters that are used during the workflow
