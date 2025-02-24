@@ -109,12 +109,14 @@ The configuration file 'config.json' allow users to change some important parame
     "threads" : 24,
     "mcl_inflation_value": 3.0,
     "linclust_identity": 0.95,
+    "threads_prokka_antismash": 8,
     "phylo_database" : "amphora2"
 }
 ```
--  'threads': number of cpus or threads to use 
+-  'threads': number of cpus or threads to use. 
 -  'mcl_inflation_value': The inflation value utilized in the Markov clustering process determines the level of granularity in the resulting clusters. A default value of 3.0 is employed.
 -  'linclust_identity': The default sequence similarity threshold applied for clustering prior to the Markov clustering is set at 0.95, which corresponds to a 95% sequence similarity level.
+- 'threads_prokka_antismash': number of cpus or threads to use for prokka and antismash
 - 'phylo_database': Specifies the marker database to be used in PhyloPhlan3, with the default setting being "amphora2".
 
 bacLIFE is written using the Snakemake workflow manager and it can be executed using the following command from the main directory. 
@@ -123,7 +125,7 @@ bacLIFE is written using the Snakemake workflow manager and it can be executed u
 snakemake -j 24 --use-conda
 ```
 
-> `-j` specifies the number of maximum CPU cores to use for the whole process. If this flag is ommitted, Snakemake will use all the available CPU cores in the machine
+> `-j` specifies the number of maximum CPU cores to use for the whole process. If this flag is ommitted, Snakemake will use all the available CPU cores in the machine. Make sure this number is never lower then threads or "threads_prokka_antismash" in the "config.json".
 
 ### bacLIFE outputs
 Two primary output are generated in the main folder. 
