@@ -101,7 +101,7 @@ The file "names_equivalence.txt" contains the correspondent name matching and ne
 
 > *In the genome format name, the user must avoid adding any special characters, that is not a alphabet letter, number , dash or dot. This applies specially to the strain name which also should be of less than 10 characters long.
 
-> After running the renaming script is good to do a quick check if the genome names and the names_equivalence file. Sometimes, weird characters or names can results in a genome missing from the equivalence file or having an incomplete name. 
+> After running the renaming script is good to do a quick check of the genome names and the names_equivalence file. Sometimes, weird characters or names can results in a genome missing from the equivalence file or having an incomplete name. 
 
 
 ### Executing Snakemake
