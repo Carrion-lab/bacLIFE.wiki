@@ -29,6 +29,11 @@ cd download/
 
 Obtain a list of accession IDs by downloading a table from [NCBI Genome Datasets](https://www.ncbi.nlm.nih.gov/datasets/genome). 
 
+***
+_**We highly recommend filtering atypical genomes and incomplete/contaminated metagenome assembled genomes (MAGs). These will often result in (extreme) outliers or cause problems downstream.**_ NCBI already offers a basic filter. Alternatively, tools such as CheckM(2) or BUSCO can be used to asses genome completeness and contamination as in the original bacLIFE publication.
+***
+
+
 ![ncbi_datasets](https://github.com/user-attachments/assets/9c3ca75f-cc0a-4694-882f-22187585ebc5)
 
 To convert the downloaded table to the required format (a single-column file with Assembly Accession), use this command in the `download/` folder:
