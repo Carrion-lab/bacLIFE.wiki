@@ -68,6 +68,7 @@ python main_script_download.py
 Before starting bacLIFE, you should have the following in your directory (`bacLIFE/download/`):
 -   "genomes_renamed/": Directory where the non-redundant genomes with the filenames ready for bacLIFE are stored.
 -   "METADATA_MERGED.txt": File with the following columns: 'scientific_name', 'NCBIid', 'cluster_membership', 'representative' and 'bacLIFE_name'
+- **Check if all genomes have been renamed in the correct format. NCBI submissions and metadata can sometimes vary in character usage, which occasionally might result in wrongly formatted names**
 
 > Remember to deactivate the conda environment `bacLIFE_download` if you want to jump to the next section (**"Executing bacLIFE"**) right after this one!
 
