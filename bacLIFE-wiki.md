@@ -115,17 +115,18 @@ The file "names_equivalence.txt" contains the correspondent name matching and ne
 The configuration file 'config.json' allow users to change some important parameters that are used during the workflow
 ```
 {
-    "threads" : 24,
+    "threads" : 32,
     "mcl_inflation_value": 3.0,
     "linclust_identity": 0.95,
-    "threads_prokka_antismash": 8,
+    "threads_prokka": 2,
+    "threads_antismash": 2,
     "phylo_database" : "amphora2"
 }
 ```
 -  'threads': number of cpus or threads to use. 
 -  'mcl_inflation_value': The inflation value utilized in the Markov clustering process determines the level of granularity in the resulting clusters. A default value of 3.0 is employed.
 -  'linclust_identity': The default sequence similarity threshold applied for clustering prior to the Markov clustering is set at 0.95, which corresponds to a 95% sequence similarity level.
-- 'threads_prokka_antismash': number of cpus or threads to use for prokka and antismash
+- 'threads_prokka/antismash': number of cpus or threads to use for prokka/antismash
 - 'phylo_database': Specifies the marker database to be used in PhyloPhlan3, with the default setting being "amphora2".
 
 bacLIFE is written using the Snakemake workflow manager and it can be executed using the following command from the main directory. 
