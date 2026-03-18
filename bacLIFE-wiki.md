@@ -40,7 +40,7 @@ To convert the downloaded table to the required format (a single-column file wit
 
 
 ```
-tail -n +2 ncbi_dataset.tsv | cut -f1 > NCBI_accs.txt
+tail -n +2 ncbi_dataset.tsv | cut -f2 > NCBI_accs.txt
 ```
 
 > You can merge multiple searches by combining different ncbi_dataset.tsv files.
