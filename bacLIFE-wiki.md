@@ -44,6 +44,7 @@ tail -n +2 ncbi_dataset.tsv | cut -f2 > NCBI_accs.txt
 ```
 
 > You can merge multiple searches by combining different ncbi_dataset.tsv files.
+
 > You want a list of NCBI accesions (e.g. GCF_000007805.1) Generally this is the second column in the downloaded table. If it is the first column use: tail -n +2 ncbi_dataset.tsv | cut **-f1** > NCBI_accs.txt
 
 ### Download and uncompress the FASTA files
