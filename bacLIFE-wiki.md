@@ -67,7 +67,7 @@ cd ../
 python main_script_download.py
 ```
 
-You can change the default ANI threshold to 99.9% (to let trough more genomes).
+You can change the default ANI threshold to 99.9% (to let trough more genomes). Recommended when working on a (sub)species level.
 
 ```
 python main_script_download.py --threshold 0.001
