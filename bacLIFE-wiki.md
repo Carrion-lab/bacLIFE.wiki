@@ -67,6 +67,13 @@ cd ../
 python main_script_download.py
 ```
 
+You can change the default ANI threshold to 99.9% (to let trough more genomes).
+
+```
+python main_script_download.py --threshold 0.001
+```
+For more advanced dereplication or dereplication of MAGs I would recommend checking [dRep](https://github.com/MrOlm/drep) or [skANI](https://github.com/bluenote-1577/skani)
+
 ### Making sure everything is ready
 Before starting bacLIFE, you should have the following in your directory (`bacLIFE/download/`):
 -   "genomes_renamed/": Directory where the non-redundant genomes with the filenames ready for bacLIFE are stored.
