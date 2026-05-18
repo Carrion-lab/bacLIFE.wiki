@@ -80,9 +80,10 @@ Before starting bacLIFE, you should have the following in your directory (`bacLI
 -   "METADATA_MERGED.txt": File with the following columns: 'scientific_name', 'NCBIid', 'cluster_membership', 'representative' and 'bacLIFE_name'
 - **Check if all genomes have been renamed in the correct format. NCBI submissions and metadata can sometimes vary in character usage, which occasionally might result in wrongly formatted names.** e.g. Sometimes genomes are uploaded as "uncultured_Genus" which then becomes uncultured_Genus_XXX_O.fna, this needs manual correction before proceeding
 
-> Remember to deactivate the conda environment `bacLIFE_download` if you want to jump to the next section (**"Executing bacLIFE"**) right after this one!
+
 
 # Executing bacLIFE clustering module
+> Remember to deactivate the conda environment `bacLIFE_download` if you want to jump to the next section (**"Executing bacLIFE"**) right after this one!
 ### Activate bacLIFE clustering module conda environment and download dependencies. 
 
 ```
